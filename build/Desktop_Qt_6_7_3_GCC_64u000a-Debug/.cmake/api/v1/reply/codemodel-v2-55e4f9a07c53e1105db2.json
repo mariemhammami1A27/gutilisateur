@@ -1,0 +1,70 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-94fbf0ea6f9312ff50d6.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "projetopticccc",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "projetopticccc::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-projetopticccc-Debug-fd661650eccf7ffaeccf.json",
+					"name" : "projetopticccc",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "projetopticccc_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-projetopticccc_autogen-Debug-f1d8ba58e314e158cf00.json",
+					"name" : "projetopticccc_autogen",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug",
+		"source" : "/home/tetro/Desktop/smart optic/projetopticccc"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 4
+	}
+}

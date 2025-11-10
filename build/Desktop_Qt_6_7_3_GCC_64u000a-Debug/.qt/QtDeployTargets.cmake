@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_projetopticccc_FILE /home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/projetopticccc)
+set(__QT_DEPLOY_TARGET_projetopticccc_TYPE EXECUTABLE)

@@ -1,0 +1,1169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1600</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1400</width>
+    <height>800</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Gestion des Utilisateurs - Opticlinic</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ===== FENÊTRE PRINCIPALE ===== */
+QMainWindow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #e3f2fd,
+        stop:1 #bbdefb
+    );
+}
+
+QWidget#centralwidget {
+    background: transparent;
+}
+
+/* ===== SIDEBAR ===== */
+QWidget#sidebarWidget {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1565c0,
+        stop:1 #1976d2
+    );
+    border-right: 2px solid #0d47a1;
+}
+
+QLabel#sidebarLogo {
+    font-size: 24pt;
+    color: white;
+    background: transparent;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 10px;
+}
+
+/* Boutons sidebar */
+QPushButton[text="👤"], 
+QPushButton[text="👥"], 
+QPushButton[text="📅"], 
+QPushButton[text="🛍️"], 
+QPushButton[text="🏢"] {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 5px;
+    font-size: 16pt;
+    margin: 2px 5px;
+}
+
+QPushButton[text="👤"]:hover, 
+QPushButton[text="👥"]:hover, 
+QPushButton[text="📅"]:hover, 
+QPushButton[text="🛍️"]:hover, 
+QPushButton[text="🏢"]:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+QPushButton[text="👤"]:pressed, 
+QPushButton[text="👥"]:pressed, 
+QPushButton[text="📅"]:pressed, 
+QPushButton[text="🛍️"]:pressed, 
+QPushButton[text="🏢"]:pressed {
+    background: rgba(255,255,255,0.35);
+}
+
+QPushButton[text="👤"]:checked {
+    background: rgba(255,255,255,0.4);
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+/* ===== GROUPBOX ===== */
+QGroupBox {
+    border: 2px solid #1565c0;
+    border-radius: 8px;
+    margin-top: 10px;
+    background-color: rgba(255, 255, 255, 220);
+    font: bold 12px "Segoe UI";
+    color: #0d47a1;
+    padding: 5px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 5px 15px;
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #42a5f5,
+        stop:1 #1565c0
+    );
+    color: white;
+    border-radius: 4px;
+    font: bold 13px "Segoe UI";
+    margin-left: 10px;
+}
+
+/* Groupboxes spécifiques pour rôle et statut */
+QGroupBox#roleGroupBox, QGroupBox#statusGroupBox {
+    background-color: rgba(255, 255, 255, 180);
+    border: 1px solid #90caf9;
+}
+
+QGroupBox#roleGroupBox::title, QGroupBox#statusGroupBox::title {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #64b5f6,
+        stop:1 #42a5f5
+    );
+    font: bold 12px "Segoe UI";
+    padding: 3px 10px;
+}
+
+/* ===== LABELS ===== */
+QLabel {
+    color: #0d47a1;
+    font: 11pt "Segoe UI";
+    background: transparent;
+}
+
+/* Labels dans le formulaire */
+QLabel#labelNom, QLabel#labelPrenom, QLabel#labelLogin, QLabel#labelMdp,
+QLabel#labelDate, QLabel#labelSalaire {
+    font: bold 11pt "Segoe UI";
+    color: #1565c0;
+    padding: 2px 5px;
+}
+
+/* Labels dans la zone de recherche */
+QLabel#labelSearch, QLabel#labelFilterBy {
+    font: bold 11pt "Segoe UI";
+    color: #0d47a1;
+}
+
+/* Labels des statistiques */
+QLabel#labelTotalUsers, QLabel#labelActiveUsers, QLabel#labelInactiveUsers,
+QLabel#labelRoleDistribution {
+    font: 11pt "Segoe UI";
+    color: #37474f;
+    background: rgba(255,255,255,0.7);
+    border-radius: 5px;
+    padding: 8px;
+    margin: 2px 5px;
+}
+
+QLabel#labelActiveUsers {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+QLabel#labelInactiveUsers {
+    color: #c62828;
+    font-weight: bold;
+}
+
+QLabel#labelChartPlaceholder {
+    background: #f5f5f5;
+    border: 2px dashed #90a4ae;
+    border-radius: 10px;
+    color: #546e7a;
+    font: italic 10pt "Segoe UI";
+}
+
+/* ===== LINEEDIT ===== */
+QLineEdit {
+    border: 1px solid #90caf9;
+    border-radius: 5px;
+    padding: 8px 12px;
+    background: #ffffff;
+    font: 11pt "Segoe UI";
+    color: #263238;
+    selection-background-color: #bbdefb;
+}
+
+QLineEdit:focus {
+    border: 2px solid #1e88e5;
+    background: #e3f2fd;
+}
+
+QLineEdit:hover {
+    border: 1px solid #64b5f6;
+}
+
+QLineEdit::placeholder {
+    color: #90a4ae;
+    font-style: italic;
+}
+
+/* Champ de recherche spécifique */
+QLineEdit#lineEditSearch {
+    border: 2px solid #42a5f5;
+    background: #fafafa;
+}
+
+QLineEdit#lineEditSearch:focus {
+    border: 2px solid #1565c0;
+    background: #e3f2fd;
+}
+
+/* ===== COMBOBOX ===== */
+QComboBox {
+    border: 1px solid #90caf9;
+    border-radius: 5px;
+    padding: 8px 12px;
+    background: #ffffff;
+    font: 11pt "Segoe UI";
+    color: #263238;
+    min-height: 20px;
+}
+
+QComboBox:focus {
+    border: 2px solid #1e88e5;
+}
+
+QComboBox:hover {
+    border: 1px solid #64b5f6;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid #1565c0;
+    width: 0px;
+    height: 0px;
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #90caf9;
+    background: white;
+    selection-background-color: #bbdefb;
+    font: 11pt "Segoe UI";
+}
+
+/* ===== BOUTONS ===== */
+QPushButton {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #42a5f5,
+        stop:1 #1565c0
+    );
+    color: white;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font: bold 11pt "Segoe UI";
+    border: 1px solid #1565c0;
+}
+
+QPushButton:hover {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #64b5f6,
+        stop:1 #1e88e5
+    );
+    border: 1px solid #1976d2;
+}
+
+QPushButton:pressed {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #1565c0,
+        stop:1 #0d47a1
+    );
+    border: 1px solid #0d47a1;
+}
+
+/* Boutons spécifiques avec icônes */
+QPushButton[text*="➕"] {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #4caf50,
+        stop:1 #2e7d32
+    );
+    border: 1px solid #2e7d32;
+}
+
+QPushButton[text*="🔄"] {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #ff9800,
+        stop:1 #ef6c00
+    );
+    border: 1px solid #ef6c00;
+}
+
+QPushButton[text*="📊"] {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #f44336,
+        stop:1 #c62828
+    );
+    border: 1px solid #c62828;
+}
+
+/* ===== TABLE WIDGET ===== */
+QTableWidget {
+    border: 1px solid #90caf9;
+    border-radius: 6px;
+    gridline-color: #bbdefb;
+    background-color: #ffffff;
+    font: 10pt "Segoe UI";
+    alternate-background-color: #f5f5f5;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+QTableWidget::item:selected {
+    background: #bbdefb;
+    color: #0d47a1;
+    font-weight: bold;
+}
+
+QHeaderView::section {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #1e88e5,
+        stop:1 #1565c0
+    );
+    color: white;
+    padding: 8px;
+    border: none;
+    font: bold 10pt "Segoe UI";
+}
+
+/* Colonne Action */
+QTableWidget::item:last {
+    background: #ffebee;
+}
+
+/* ===== RADIOBUTTON ===== */
+QRadioButton {
+    color: #1565c0;
+    font: 11pt "Segoe UI";
+    spacing: 8px;
+    background: transparent;
+}
+
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #90caf9;
+    border-radius: 8px;
+    background: white;
+}
+
+QRadioButton::indicator:checked {
+    background-color: #1e88e5;
+    border: 2px solid #0d47a1;
+}
+
+QRadioButton::indicator:unchecked:hover {
+    background: #e3f2fd;
+    border: 2px solid #64b5f6;
+}
+
+QRadioButton::indicator:checked:hover {
+    background: #42a5f5;
+    border: 2px solid #1565c0;
+}
+
+/* ===== CHECKBOX ===== */
+QCheckBox {
+    color: #1565c0;
+    font: 10pt "Segoe UI";
+    spacing: 6px;
+    background: transparent;
+}
+
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #90caf9;
+    border-radius: 3px;
+    background: white;
+}
+
+QCheckBox::indicator:checked {
+    background: #42a5f5;
+    border: 1px solid #1565c0;
+}
+
+QCheckBox::indicator:unchecked:hover {
+    background: #e3f2fd;
+    border: 1px solid #64b5f6;
+}
+
+/* ===== DATE EDIT ===== */
+QDateEdit {
+    border: 1px solid #90caf9;
+    border-radius: 5px;
+    padding: 6px;
+    background: #ffffff;
+    font: 11pt "Segoe UI";
+    color: #263238;
+}
+
+QDateEdit:focus {
+    border: 2px solid #1e88e5;
+    background: #e3f2fd;
+}
+
+QDateEdit::drop-down {
+    border: none;
+    width: 20px;
+}
+
+/* ===== SPACERS ===== */
+QSpacerItem {
+    background: transparent;
+}
+
+/* ===== ZONE STATISTIQUES ===== */
+QGroupBox#statsGroupBox {
+    background-color: rgba(255, 255, 255, 240);
+    border: 2px solid #42a5f5;
+}
+
+QGroupBox#statsGroupBox::title {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #66bb6a,
+        stop:1 #4caf50
+    );
+    color: white;
+}
+
+/* ===== SCROLLBARS ===== */
+QScrollBar:vertical {
+    border: none;
+    background: #f1f1f1;
+    width: 10px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical {
+    background: #90caf9;
+    border-radius: 5px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #64b5f6;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainHorizontalLayout">
+    <item>
+     <layout class="QVBoxLayout" name="sidebarLayout">
+      <item>
+       <widget class="QLabel" name="sidebarLogo">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font-size: 24pt; color: white; padding: 10px;</string>
+        </property>
+        <property name="text">
+         <string>👁️</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnUtilisateur">
+        <property name="toolTip">
+         <string>Utilisateurs</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">
+QPushButton {
+    background: rgba(255,255,255,0.2); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 15px 5px; 
+    font-size: 16pt;
+    margin: 2px 5px;
+}
+QPushButton:hover { background: rgba(255,255,255,0.3); }
+QPushButton:pressed { background: rgba(255,255,255,0.4); }
+QPushButton:checked { background: rgba(255,255,255,0.5); }
+          </string>
+        </property>
+        <property name="text">
+         <string>👤</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnClient">
+        <property name="toolTip">
+         <string>Clients</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">
+QPushButton {
+    background: rgba(255,255,255,0.1); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 15px 5px; 
+    font-size: 16pt;
+    margin: 2px 5px;
+}
+QPushButton:hover { background: rgba(255,255,255,0.2); }
+          </string>
+        </property>
+        <property name="text">
+         <string>👥</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnRendezVous">
+        <property name="toolTip">
+         <string>Rendez-vous</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">
+QPushButton {
+    background: rgba(255,255,255,0.1); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 15px 5px; 
+    font-size: 16pt;
+    margin: 2px 5px;
+}
+QPushButton:hover { background: rgba(255,255,255,0.2); }
+          </string>
+        </property>
+        <property name="text">
+         <string>📅</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnProduit">
+        <property name="toolTip">
+         <string>Produits</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">
+QPushButton {
+    background: rgba(255,255,255,0.1); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 15px 5px; 
+    font-size: 16pt;
+    margin: 2px 5px;
+}
+QPushButton:hover { background: rgba(255,255,255,0.2); }
+          </string>
+        </property>
+        <property name="text">
+         <string>🛍️</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnFournisseur">
+        <property name="toolTip">
+         <string>Fournisseurs</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">
+QPushButton {
+    background: rgba(255,255,255,0.1); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 15px 5px; 
+    font-size: 16pt;
+    margin: 2px 5px;
+}
+QPushButton:hover { background: rgba(255,255,255,0.2); }
+          </string>
+        </property>
+        <property name="text">
+         <string>🏢</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="sidebarSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="contentLayout">
+      <item>
+       <widget class="QGroupBox" name="formGroupBox">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>180</height>
+         </size>
+        </property>
+        <property name="title">
+         <string>Formulaire Utilisateur</string>
+        </property>
+        <layout class="QGridLayout" name="formGridLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelNom">
+           <property name="text">
+            <string>Nom :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="lineEditNom">
+           <property name="placeholderText">
+            <string>Entrez le nom</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="labelPrenom">
+           <property name="text">
+            <string>Prénom :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QLineEdit" name="lineEditPrenom">
+           <property name="placeholderText">
+            <string>Entrez le prénom</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelLogin">
+           <property name="text">
+            <string>Login :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="lineEditLogin">
+           <property name="placeholderText">
+            <string>Nom d'utilisateur</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="labelMdp">
+           <property name="text">
+            <string>Mot de passe :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QLineEdit" name="lineEditMdp">
+           <property name="echoMode">
+            <enum>QLineEdit::EchoMode::Password</enum>
+           </property>
+           <property name="placeholderText">
+            <string>Mot de passe</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelDate">
+           <property name="text">
+            <string>Date embauche :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QDateEdit" name="dateEditEmbauche">
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+           <property name="date">
+            <date>
+             <year>2024</year>
+             <month>1</month>
+             <day>1</day>
+            </date>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLabel" name="labelSalaire">
+           <property name="text">
+            <string>Salaire :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QComboBox" name="comboBoxSalaire">
+           <property name="placeholderText">
+            <string>Sélectionnez le salaire</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>2000 - 3000 €</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>3000 - 4000 €</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>4000 - 5000 €</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>5000+ €</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="3" column="0" colspan="2">
+          <widget class="QGroupBox" name="roleGroupBox">
+           <property name="title">
+            <string>Rôle</string>
+           </property>
+           <layout class="QHBoxLayout" name="roleLayout">
+            <item>
+             <widget class="QRadioButton" name="radioOpticien">
+              <property name="text">
+               <string>Opticien</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="radioAssistant">
+              <property name="text">
+               <string>Assistant</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item row="3" column="2" colspan="2">
+          <widget class="QGroupBox" name="statusGroupBox">
+           <property name="title">
+            <string>Statut</string>
+           </property>
+           <layout class="QHBoxLayout" name="statusLayout">
+            <item>
+             <widget class="QRadioButton" name="radioActif">
+              <property name="text">
+               <string>Actif</string>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="radioInactif">
+              <property name="text">
+               <string>Inactif</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="buttonsLayout">
+        <item>
+         <widget class="QPushButton" name="btnAjouter">
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>35</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color:rgb(53, 132, 228);</string>
+          </property>
+          <property name="text">
+           <string>➕ Ajouter</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnReinitMdp">
+          <property name="minimumSize">
+           <size>
+            <width>140</width>
+            <height>35</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color:rgb(53, 132, 228);</string>
+          </property>
+          <property name="text">
+           <string>🔄 Réinitialiser MDP</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnGenererPDF">
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>35</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color:rgb(53, 132, 228);</string>
+          </property>
+          <property name="text">
+           <string>📊 Générer PDF</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="searchGroupBox">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="title">
+         <string>Recherche et Filtrage</string>
+        </property>
+        <layout class="QHBoxLayout" name="searchLayout">
+         <item>
+          <widget class="QLabel" name="labelSearch">
+           <property name="text">
+            <string>Rechercher :</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="lineEditSearch">
+           <property name="minimumSize">
+            <size>
+             <width>300</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>300</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>Nom, ID, prénom, login...</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="labelFilterBy">
+           <property name="text">
+            <string>Filtrer par :</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="checkNom">
+           <property name="maximumSize">
+            <size>
+             <width>90</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Nom</string>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="checkPrenom">
+           <property name="maximumSize">
+            <size>
+             <width>90</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Prénom</string>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="checkLogin">
+           <property name="maximumSize">
+            <size>
+             <width>90</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Login</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="checkRole">
+           <property name="maximumSize">
+            <size>
+             <width>90</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Rôle</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="tableStatsLayout">
+        <item>
+         <widget class="QTableWidget" name="tableWidgetUsers">
+          <property name="maximumSize">
+           <size>
+            <width>830</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+          </property>
+          <property name="showGrid">
+           <bool>true</bool>
+          </property>
+          <property name="rowCount">
+           <number>5</number>
+          </property>
+          <property name="columnCount">
+           <number>8</number>
+          </property>
+          <row/>
+          <row/>
+          <row/>
+          <row/>
+          <row/>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Nom</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Prénom</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Login</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Rôle</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Statut</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Date Embauche</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Action</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="statsGroupBox">
+          <property name="minimumSize">
+           <size>
+            <width>300</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>9100</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="title">
+           <string>📈 Statistiques Utilisateurs</string>
+          </property>
+          <layout class="QVBoxLayout" name="statsLayout">
+           <item>
+            <widget class="QLabel" name="labelChartPlaceholder">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>200</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background: #f5f5f5; border: 2px dashed #ccc; border-radius: 10px; color: #666; font-style: italic;</string>
+             </property>
+             <property name="text">
+              <string>[Graphique des activités]</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelTotalUsers">
+             <property name="text">
+              <string>Total utilisateurs: 12</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelActiveUsers">
+             <property name="text">
+              <string>Utilisateurs actifs: 8</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelInactiveUsers">
+             <property name="text">
+              <string>Utilisateurs inactifs: 4</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelRoleDistribution">
+             <property name="text">
+              <string>Opticiens: 7 | Assistants: 5</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="statsSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

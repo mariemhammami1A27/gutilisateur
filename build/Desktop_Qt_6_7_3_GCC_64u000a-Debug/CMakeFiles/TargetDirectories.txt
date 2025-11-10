@@ -1,0 +1,8 @@
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/projetopticccc.dir
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/edit_cache.dir
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/rebuild_cache.dir
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/list_install_components.dir
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/install.dir
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/install/local.dir
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/install/strip.dir
+/home/tetro/Desktop/smart optic/projetopticccc/build/Desktop_Qt_6_7_3_GCC_64u000a-Debug/CMakeFiles/projetopticccc_autogen.dir
